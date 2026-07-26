@@ -1,7 +1,7 @@
 [
     {
-        "type": "Procceding",
-        "title": "Comparison of Process Efficiency Between GPT and Claude for Backend API Code Generation UsingGitHub Copilot Agent Mode",
+        "type": "Proceeding",
+        "title": "Comparison of Process Efficiency Between GPT and Claude for Backend API Code Generation Using GitHub Copilot Agent Mode",
         "description": "Conducted a quantitative study comparing GPT-4.1 and Claude 3.7 Sonnet on development efficiency metrics (prompt count and duration).",
         "contribution": "",
         "links": [

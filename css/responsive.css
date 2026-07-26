@@ -11,7 +11,9 @@
     top: 0 !important;
     left: 0 !important;
     width: 100vw !important;
-    height: calc(100vh - 36px) !important;
+    height: calc(100vh - 40px) !important;
+    height: calc(100dvh - 40px) !important;
+    min-width: 100vw !important;
   }
 
   .win-explorer-sidebar {
@@ -23,7 +25,7 @@
   }
 
   .project-detail-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 
   .start-menu-banner {

@@ -133,7 +133,7 @@ function makeDraggable(winEl, handleEl) {
   let offsetY = 0;
 
   handleEl.addEventListener('mousedown', (e) => {
-    if (winEl.classList.contains('maximized')) return;
+    if (winEl.classList.contains('maximized') || window.innerWidth <= 768) return;
     isDragging = true;
     offsetX = e.clientX - winEl.offsetLeft;
     offsetY = e.clientY - winEl.offsetTop;

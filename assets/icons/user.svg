@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Classic Windows User Profile Card / Avatar Icon -->
+  <rect x="3" y="4" width="26" height="24" rx="2" fill="#c0c0c0" stroke="#000000" stroke-width="2"/>
+  <rect x="5" y="6" width="22" height="20" fill="#ffffff"/>
+  <!-- User Silhouette -->
+  <circle cx="16" cy="13" r="4" fill="#000080"/>
+  <path d="M9 23c0-3.5 3-5 7-5s7 1.5 7 5H9z" fill="#000080"/>
+</svg>

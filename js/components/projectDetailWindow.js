@@ -11,7 +11,7 @@ export function renderProjectDetailWindow(project) {
     const label = isLive ? 'Visit Live Demo' : 'GitHub Repository';
 
     return `
-      <a href="${link.url}" target="_blank" rel="noopener" class="win-btn ${isLive ? 'active' : ''}">
+      <a href="${link.url}" target="_blank" rel="noopener" class="win-btn">
         <img src="${icon}" width="14" height="14" alt="icon"> <span>${label}</span>
       </a>
     `;
@@ -23,9 +23,9 @@ export function renderProjectDetailWindow(project) {
     <div class="win-tab-strip">
       <div class="win-tab active">General</div>
     </div>
-    <div class="win-tab-body" style="flex: 1; overflow-y: auto;">
-      <div class="project-detail-layout">
-        <div>
+    <div class="win-tab-body" style="flex: 1; display: flex; flex-direction: column;">
+      <div class="project-detail-layout" style="flex: 1;">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
           ${screenshotPath ? `
             <img src="${screenshotPath}" alt="${project.name}" class="project-detail-img">
           ` : `
@@ -33,8 +33,8 @@ export function renderProjectDetailWindow(project) {
               [ No Screenshot Preview Available ]
             </div>
           `}
-          <div style="margin-top: 10px;">
-            <strong style="font-size: 11px; color: #000080;">Technologies:</strong>
+          <div>
+            <strong style="font-size: 12px; color: #000080;">Technologies:</strong>
             <div class="project-tech-tags" style="margin-top: 4px;">
               ${techTagsHTML}
             </div>
@@ -43,21 +43,25 @@ export function renderProjectDetailWindow(project) {
 
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <div>
-            <h3 style="font-size: 15px; color: #000080; margin-bottom: 2px;">${project.name}</h3>
-            <p style="font-size: 10px; color: #666; font-style: italic;">Application Details &amp; Specifications</p>
+            <h3 style="font-size: 16px; color: #000080; margin-bottom: 2px;">${project.name}</h3>
+            <p style="font-size: 11px; color: #555; font-style: italic;">Application Details &amp; Specifications</p>
           </div>
 
-          <div style="background-color: #ffffff; border: 1px solid #808080; padding: 8px; font-size: 11px; line-height: 1.4; color: #333; height: 120px; overflow-y: auto;">
-            <strong>Description:</strong>
-            <p style="margin-top: 4px; margin-bottom: 8px;">${project.description || 'No detailed description provided.'}</p>
+          <div style="background-color: #ffffff; border: 1px solid #808080; padding: 12px; font-size: 13px; line-height: 1.5; color: #222; flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;">
+            <div>
+              <strong style="color: #000080;">Description:</strong>
+              <p style="margin-top: 4px; color: #222;">${project.description || 'No detailed description provided.'}</p>
+            </div>
             
             ${project.contribution ? `
-              <strong>Contribution / Highlight:</strong>
-              <p style="margin-top: 4px;">${project.contribution}</p>
+              <div style="border-top: 1px dashed #c0c0c0; padding-top: 8px;">
+                <strong style="color: #000080;">Contribution / Highlight:</strong>
+                <p style="margin-top: 4px; color: #222;">${project.contribution}</p>
+              </div>
             ` : ''}
           </div>
 
-          <div class="detail-actions" style="margin-top: auto; padding-top: 8px;">
+          <div class="detail-actions" style="margin-top: auto; padding-top: 6px;">
             ${linksHTML}
           </div>
         </div>
@@ -73,7 +77,7 @@ export function renderProjectDetailWindow(project) {
     title: `Project Properties: ${project.name}`,
     icon: 'assets/icons/folder.svg',
     contentHTML,
-    width: 600,
-    height: 440
+    width: 720,
+    height: 540
   });
 }

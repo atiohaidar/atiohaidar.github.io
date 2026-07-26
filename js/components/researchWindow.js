@@ -6,36 +6,57 @@ export function renderResearchWindow(data) {
   const { research = [] } = data;
 
   const itemsHTML = research.map(item => {
-    const linksHTML = (item.links || []).map(link => `
-      <a href="${link.url}" target="_blank" rel="noopener" class="win-btn active" style="margin-top: 6px; display: inline-flex;">
-        🔗 Read Article / Repository
-      </a>
-    `).join('');
+    const typeBadges = {
+      'Proceeding': '📜 Proceeding',
+      'Skripsi': '🎓 Skripsi / Thesis',
+      'Sharing': '💡 Tech Sharing'
+    };
+    const badgeText = typeBadges[item.type] || item.type;
+
+    const linksHTML = (item.links || []).map(link => {
+      const isDoi = link.type?.toLowerCase() === 'doi';
+      const labelText = isDoi ? '📄 Read DOI Publication' : '🌐 Read Article / Repository';
+
+      return `
+        <a href="${link.url}" target="_blank" rel="noopener" class="win-btn" style="text-decoration: none; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px;">
+          ${labelText} ➔
+        </a>
+      `;
+    }).join('');
 
     return `
-      <div style="background-color: #f8f9fa; border: 1px solid #c0c0c0; padding: 12px; margin-bottom: 12px; box-shadow: 1px 1px 3px rgba(0,0,0,0.1);">
-        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
-          <span style="font-size: 9px; font-weight: bold; background-color: #000080; color: #ffffff; padding: 2px 6px; border-radius: 2px;">${item.type}</span>
+      <div style="background-color: #f8f9fa; border: 1px solid #c0c0c0; padding: 16px; margin-bottom: 16px; box-shadow: 1px 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 11px; font-weight: bold; background-color: #000080; color: #ffffff; padding: 3px 10px; border-radius: 2px;">
+            ${badgeText}
+          </span>
         </div>
-        <h4 style="font-size: 13px; color: #000080; margin-bottom: 6px;">${item.title}</h4>
+
+        <h4 style="font-size: 16px; color: #000080; line-height: 1.4; margin-top: 2px; font-weight: bold;">
+          ${item.title}
+        </h4>
         
-        <p style="font-size: 11px; color: #333; line-height: 1.4; margin-bottom: 6px;">${item.description || ''}</p>
+        <p style="font-size: 13px; color: #222; line-height: 1.5;">
+          ${item.description || ''}
+        </p>
         
         ${item.contribution ? `
-          <div style="font-size: 10px; color: #555; background-color: #e0f2fe; border-left: 2px solid #0284c7; padding: 6px; margin-bottom: 6px;">
-            <strong>Contribution:</strong> ${item.contribution}
+          <div style="font-size: 12.5px; color: #222; background-color: #e0f2fe; border-left: 4px solid #0284c7; padding: 10px 12px; margin-top: 4px; line-height: 1.45;">
+            <strong style="color: #0369a1;">Contribution:</strong> ${item.contribution}
           </div>
         ` : ''}
 
-        ${linksHTML}
+        <div style="margin-top: 4px;">
+          ${linksHTML}
+        </div>
       </div>
     `;
   }).join('');
 
   const contentHTML = `
-    <div class="win-content-scroll">
-      <h3 style="font-size: 14px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 4px; margin-bottom: 12px;">
-        🧪 Research, Thesis &amp; Tech Sharing
+    <div class="win-content-scroll" style="padding: 20px;">
+      <h3 style="font-size: 16px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 6px; margin-bottom: 16px; font-weight: bold;">
+        🧪 Research, Publications &amp; Tech Sharing
       </h3>
       ${itemsHTML}
     </div>
@@ -46,7 +67,7 @@ export function renderResearchWindow(data) {
     title: 'Research_&_Publications.txt - Notepad',
     icon: 'assets/icons/beaker.svg',
     contentHTML,
-    width: 600,
-    height: 480
+    width: 720,
+    height: 560
   });
 }

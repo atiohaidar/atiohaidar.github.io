@@ -30,10 +30,10 @@ export function renderProjectsWindow(data) {
     return `
       <div class="compact-project-row" data-project-idx="${projects.indexOf(p)}">
         <div>
-          <strong style="font-size: 11px;">📄 ${p.name}</strong>
-          <span style="font-size: 10px; color: #666; margin-left: 8px;">[${techTags}]</span>
+          <strong style="font-size: 13px;">📄 ${p.name}</strong>
+          <span style="font-size: 11px; color: #555; margin-left: 8px;">[${techTags}]</span>
         </div>
-        <span style="font-size: 10px; font-weight: bold; color: #000080;">View Details ➔</span>
+        <span style="font-size: 11px; font-weight: bold; color: #000080;">View Details ➔</span>
       </div>
     `;
   }).join('');
@@ -45,7 +45,7 @@ export function renderProjectsWindow(data) {
         <h3>My Projects</h3>
         <p>Explore ${projects.length} software projects, applications, &amp; research experiments.</p>
         
-        <div style="background: rgba(0,0,0,0.2); padding: 8px; border-radius: 3px; font-size: 10px; margin-top: auto;">
+        <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 3px; font-size: 11px; margin-top: auto; line-height: 1.45;">
           <strong>💡 Guide:</strong><br>
           • Featured projects with screenshots are displayed at the top.<br>
           • Click any item to open its full properties dialog.
@@ -76,8 +76,8 @@ export function renderProjectsWindow(data) {
     title: 'C:\\Users\\atiohaidar\\Desktop\\My Projects',
     icon: 'assets/icons/folder.svg',
     contentHTML,
-    width: 820,
-    height: 560
+    width: 980,
+    height: 660
   });
 
   // Attach Click Handlers to project items

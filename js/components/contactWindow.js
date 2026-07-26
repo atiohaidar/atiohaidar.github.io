@@ -7,19 +7,19 @@ export function renderContactWindow(data) {
 
   const contentHTML = `
     <div class="win-content-scroll" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px;">
-      <img src="public/PP-Tio.jpg" alt="${profile.name}" style="width: 64px; height: 64px; border-radius: 50%; border: 2px solid #000080;">
+      <img src="public/PP-Tio.jpg" alt="${profile.name}" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #000080;">
       
       <div>
-        <h3 style="font-size: 15px; color: #000080;">${profile.name}</h3>
-        <p style="font-size: 11px; color: #666; margin-top: 2px;">${profile.heroTagline || 'Driven By Curiosity'}</p>
+        <h3 style="font-size: 17px; color: #000080;">${profile.name}</h3>
+        <p style="font-size: 13px; font-weight: bold; color: #000080; margin-top: 3px;">${profile.heroTagline || 'Driven By Curiosity'}</p>
       </div>
 
-      <div style="background-color: #f8f9fa; border: 1px stroke #c0c0c0; padding: 10px; font-size: 11px; color: #333; max-width: 360px; line-height: 1.4;">
+      <div style="background-color: #f8f9fa; border: 1px solid #c0c0c0; padding: 12px; font-size: 13px; color: #222; max-width: 400px; line-height: 1.45;">
         "${profile.contactPitch || 'Feel free to get in touch with me via LinkedIn or GitHub!'}"
       </div>
 
       <div style="display: flex; gap: 10px; margin-top: 8px;">
-        <a href="${profile.socials?.linkedin}" target="_blank" rel="noopener" class="win-btn active">
+        <a href="${profile.socials?.linkedin}" target="_blank" rel="noopener" class="win-btn">
           <img src="assets/icons/linkedin.svg" width="16" height="16" alt="LinkedIn"> LinkedIn
         </a>
         <a href="${profile.socials?.github}" target="_blank" rel="noopener" class="win-btn">
