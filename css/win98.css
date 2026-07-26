@@ -1,0 +1,186 @@
+/* Win98 Design System & Utility Tokens */
+
+:root {
+  --win-bg: #c0c0c0;
+  --win-bg-light: #e0e0e0;
+  --win-bg-dark: #808080;
+  --win-highlight: #ffffff;
+  --win-shadow: #808080;
+  --win-dark-shadow: #000000;
+  --win-title-active: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  --win-title-inactive: linear-gradient(90deg, #808080 0%, #b0b0b0 100%);
+  --desktop-bg: #008080;
+}
+
+/* 3D Bevel Outset (Raised) */
+.win-bevel-out {
+  background-color: var(--win-bg);
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow),
+    inset 2px 2px var(--win-bg-light),
+    inset -2px -2px var(--win-shadow);
+}
+
+/* 3D Bevel Inset (Sunken) */
+.win-bevel-in {
+  background-color: #ffffff;
+  box-shadow: 
+    inset 1px 1px var(--win-dark-shadow),
+    inset -1px -1px var(--win-highlight),
+    inset 2px 2px var(--win-shadow),
+    inset -2px -2px var(--win-bg-light);
+}
+
+/* Win98 Classic Button */
+.win-btn {
+  background-color: var(--win-bg);
+  color: #000000;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow),
+    inset 2px 2px var(--win-bg-light),
+    inset -2px -2px var(--win-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  outline: none;
+}
+
+.win-btn:active, .win-btn.active {
+  box-shadow: 
+    inset 1px 1px var(--win-dark-shadow),
+    inset -1px -1px var(--win-highlight),
+    inset 2px 2px var(--win-shadow),
+    inset -2px -2px var(--win-bg-light);
+  padding: 5px 11px 3px 13px; /* Pressed shift effect */
+}
+
+.win-btn:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+/* Win98 Titlebar */
+.win-titlebar {
+  background: var(--win-title-active);
+  color: #ffffff;
+  padding: 3px 4px 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 12px;
+  user-select: none;
+}
+
+.win-window.inactive .win-titlebar {
+  background: var(--win-title-inactive);
+  color: #c0c0c0;
+}
+
+.win-titlebar-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win-titlebar-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.win-titlebar-btn {
+  width: 16px;
+  height: 14px;
+  background-color: var(--win-bg);
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: #000000;
+  cursor: pointer;
+}
+
+.win-titlebar-btn:active {
+  box-shadow: 
+    inset 1px 1px var(--win-dark-shadow),
+    inset -1px -1px var(--win-highlight);
+}
+
+/* Win98 Tabs (Property Sheet) */
+.win-tab-strip {
+  display: flex;
+  gap: 2px;
+  padding-left: 6px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.win-tab {
+  background-color: var(--win-bg);
+  padding: 3px 10px;
+  font-size: 11px;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px 0 var(--win-dark-shadow);
+  cursor: pointer;
+}
+
+.win-tab.active {
+  background-color: var(--win-bg);
+  font-weight: bold;
+  padding-top: 4px;
+  margin-top: -2px;
+  border-bottom: none;
+}
+
+.win-tab-body {
+  background-color: var(--win-bg);
+  padding: 12px;
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow),
+    inset 2px 2px var(--win-bg-light),
+    inset -2px -2px var(--win-shadow);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+  background-color: var(--win-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--win-bg);
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow),
+    inset 2px 2px var(--win-bg-light),
+    inset -2px -2px var(--win-shadow);
+}
+
+::-webkit-scrollbar-button {
+  background-color: var(--win-bg);
+  width: 16px;
+  height: 16px;
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow);
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tio Haidar Hanif — Windows 98 Portfolio OS</title>
+  <meta name="description" content="Interactive Windows 98 Retro Portfolio of Tio Haidar Hanif - Software Engineering & AI-Augmented Developer.">
+  <meta name="author" content="Tio Haidar Hanif">
+  
+  <!-- Main CSS Hub -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- DESKTOP CANVAS -->
+  <main id="desktop" aria-label="Windows 98 Desktop">
+    <!-- Desktop icons will be dynamically rendered here -->
+  </main>
+
+  <!-- START MENU -->
+  <div id="start-menu" class="win-bevel-out" aria-label="Start Menu">
+    <div class="start-menu-banner">Windows 98</div>
+    <div class="start-menu-items" id="start-menu-list">
+      <!-- Start menu items dynamically rendered -->
+    </div>
+  </div>
+
+  <!-- TASKBAR -->
+  <footer id="taskbar" aria-label="Taskbar">
+    <button id="start-btn" class="win-btn start-btn" aria-label="Start Menu Button">
+      <img src="assets/icons/start-logo.svg" alt="Windows Logo">
+      Start
+    </button>
+    <div id="taskbar-items">
+      <!-- Open windows tabs rendered dynamically -->
+    </div>
+    <div id="system-tray" class="system-tray">
+      <span id="sound-indicator" title="Click sound enabled">🔊</span>
+      <span id="clock-display">14:45</span>
+    </div>
+  </footer>
+
+  <!-- App Entry Point Module -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

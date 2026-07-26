@@ -1,0 +1,242 @@
+/* Desktop & Taskbar Styling */
+
+#desktop {
+  width: 100vw;
+  height: calc(100vh - 36px);
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 16px;
+}
+
+/* Desktop Icon Item */
+.desktop-icon {
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  cursor: pointer;
+  border: 1px transparent dashed;
+}
+
+.desktop-icon:hover {
+  background-color: rgba(0, 0, 128, 0.2);
+}
+
+.desktop-icon.selected {
+  background-color: #000080;
+  border-color: #ffff00;
+}
+
+.desktop-icon-img {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5));
+}
+
+.desktop-icon-label {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 1px 1px 2px #000000;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+  padding: 1px 4px;
+  max-width: 100%;
+}
+
+.desktop-icon.selected .desktop-icon-label {
+  background-color: #000080;
+  text-shadow: none;
+}
+
+/* Taskbar */
+#taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 36px;
+  background-color: var(--win-bg);
+  box-shadow: inset 0 1px var(--win-highlight);
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  gap: 4px;
+  z-index: 99999;
+}
+
+/* Start Button */
+.start-btn {
+  height: 28px;
+  padding: 0 8px;
+  font-weight: bold;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.start-btn img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Active Window Tasks List in Taskbar */
+#taskbar-items {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  height: 28px;
+}
+
+.taskbar-item {
+  height: 28px;
+  max-width: 180px;
+  min-width: 90px;
+  padding: 0 6px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  flex-shrink: 1;
+}
+
+.taskbar-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.taskbar-item img {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* System Tray Clock */
+.system-tray {
+  height: 28px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  box-shadow: 
+    inset 1px 1px var(--win-dark-shadow),
+    inset -1px -1px var(--win-highlight),
+    inset 2px 2px var(--win-shadow);
+}
+
+/* Start Menu Panel */
+#start-menu {
+  position: fixed;
+  bottom: 36px;
+  left: 0;
+  width: 240px;
+  background-color: var(--win-bg);
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow),
+    2px 2px 5px rgba(0,0,0,0.5);
+  display: none;
+  flex-direction: row;
+  z-index: 100000;
+}
+
+#start-menu.open {
+  display: flex;
+}
+
+.start-menu-banner {
+  width: 28px;
+  background: linear-gradient(0deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 8px 4px;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.start-menu-items {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+.start-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #000000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.start-menu-item:hover {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+.start-menu-item img {
+  width: 20px;
+  height: 20px;
+}
+
+.start-menu-divider {
+  height: 1px;
+  background-color: var(--win-shadow);
+  border-bottom: 1px solid var(--win-highlight);
+  margin: 4px 0;
+}
+
+/* Desktop Right-Click Context Menu */
+.desktop-context-menu {
+  position: fixed;
+  width: 160px;
+  background-color: var(--win-bg);
+  padding: 2px;
+  z-index: 100001;
+  font-size: 11px;
+  box-shadow: 
+    inset 1px 1px var(--win-highlight),
+    inset -1px -1px var(--win-dark-shadow),
+    2px 2px 4px rgba(0,0,0,0.4);
+}
+
+.context-menu-item {
+  padding: 4px 12px;
+  color: #000000;
+  cursor: pointer;
+}
+
+.context-menu-item:hover {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+.context-menu-divider {
+  height: 1px;
+  background-color: var(--win-shadow);
+  border-bottom: 1px solid var(--win-highlight);
+  margin: 3px 0;
+}
+

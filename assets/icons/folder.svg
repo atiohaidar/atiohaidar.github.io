@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Win98 Folder Icon -->
+  <path d="M2 6 L12 6 L15 10 L30 10 L30 26 L2 26 Z" fill="#e6ad00" stroke="#000000" stroke-width="2"/>
+  <path d="M2 10 L30 10 L27 28 L2 28 Z" fill="#ffcc00" stroke="#000000" stroke-width="2"/>
+  <line x1="4" y1="14" x2="28" y2="14" stroke="#ffeb80" stroke-width="1"/>
+</svg>

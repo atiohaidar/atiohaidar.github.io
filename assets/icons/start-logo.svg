@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Win98 Colored Flag Logo for Start Button -->
+  <rect x="1" y="1" width="6" height="6" fill="#ff4b4b"/>
+  <rect x="8" y="1" width="6" height="6" fill="#4ba5ff"/>
+  <rect x="1" y="8" width="6" height="6" fill="#ffc84b"/>
+  <rect x="8" y="8" width="6" height="6" fill="#4bca4b"/>
+</svg>
