@@ -1,5 +1,81 @@
 [
     {
+        "screenshot": "images/projects/belajar_bahasa.png",
+        "name": "Belajar Bahasa",
+        "description": "web game pembelajaran Bahasa yang  menggabungkan penjelasan konsep dan soal untuk membangun pemahaman mendalam daripada sekadar penghafalan.",
+        "contribution": "",
+        "links": [
+            {
+                "type": "live",
+                "url": "https://atiohaidar.github.io/belajar_bahasa/"
+            },
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/belajar_bahasa"
+            }
+        ]
+    },
+    {
+        "screenshot": "images/projects/tebak-negara.png",
+        "name": "Tebak Negara",
+        "description": "Game tebak bendera negara  yang bisa dimainkan dalam mode multiple-choice atau typing.",
+        "contribution": "dimainkan oleh adik",
+        "links": [
+            {
+                "type": "live",
+                "url": "https://atiohaidar.github.io/tebak-negara/"
+            },
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/tebak-negara"
+            }
+        ]
+    },
+    {
+        "screenshot": "images/projects/BahasIde.png",
+        "name": "BahasIde",
+        "description": "Aplikasi knowledge base dengan interface chat untuk brainstorming dan tanya-jawab",
+        "contribution": "",
+        "links": [
+            {
+                "type": "live",
+                "url": "https://bahaside.atiohaidar.workers.dev"
+            },
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/BahasIde"
+            }
+        ]
+    },
+    {
+        "screenshot": "images/projects/drone.png",
+        "name": "drone",
+        "description": "Aplikasi untuk simulasi mengendalikan controller drone",
+        "contribution": "bisa latihan controller drone meskipun engga nyalain drone",
+        "links": [
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/drone"
+            }
+        ]
+    },
+    {
+        "screenshot": "images/projects/audio.png",
+        "name": "audio",
+        "description": "aplikasi web yang mengubah file audio menjadi teks menggunakan teknologi speech-to-text yang sudah ada",
+        "contribution": "",
+        "links": [
+            {
+                "type": "live",
+                "url": "https://audio.overthinkingku.com/"
+            },
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/audio"
+            }
+        ]
+    },
+    {
         "screenshot": "images/projects/s2if.png",
         "name": "S2IF Notebook",
         "description": "Platform catatan kuliah interaktif dan tersinkronisasi video secara dua arah untuk mahasiswa Magister Informatika (S2IF). Menyediakan binder visual bertema retro, anotasi teks persisten di sisi klien, dan validasi prasyarat graf asiklik (DFS).",
@@ -229,6 +305,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/game-portofolio.png",
         "name": "Game Portfolio",
         "description": "Showcase projek menggunakan game.",
         "contribution": "Eksplorasi Cara membuat Game.",
@@ -244,6 +321,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/kirim-data-lokal.png",
         "name": "Kirim Data Lokal",
         "description": "Aplikasi transfer file dan pesan peer-to-peer (P2P) antar perangkat dalam jaringan lokal yang sama tanpa melalui server perantara menggunakan WebRTC.",
         "contribution": "Implementasi signaling WebRTC lokal via web sockets, pembacaan file stream biner (Blob/ArrayBuffer) di browser, dan optimasi kecepatan transfer data langsung.",
@@ -265,6 +343,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/project-charter.png",
         "name": "Project Charter",
         "description": "Dokumen dan manajemen project charter.",
         "contribution": "Dokumentasi proyek.",
@@ -283,6 +362,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/style-option.png",
         "name": "Style Option",
         "description": "Eksplorasi opsi styling CSS.",
         "contribution": "Eksperimen desain frontend.",
@@ -302,6 +382,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/belajar-jaringan.png",
         "name": "Belajar Jaringan",
         "description": "Catatan dan simulasi konsep jaringan.",
         "contribution": "Visualisasi materi networking.",
@@ -359,6 +440,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/text-merge.png",
         "name": "Text Merge",
         "description": "Tools untuk menggabungkan teks.",
         "contribution": "Utilitas pemrosesan teks.",
@@ -378,6 +460,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/UploadFileToGoogleDrive.png",
         "name": "Upload File To Google Drive",
         "description": "Integrasi upload file ke Google Drive API.",
         "contribution": "Implementasi Google API.",
@@ -553,6 +636,7 @@
         ]
     },
     {
+        "screenshot": "images/projects/statistik-chat-wa.png",
         "name": "Statistik Chat WA",
         "description": "Menganalisis dan memvisualisasikan data dari ekspor riwayat obrolan WhatsApp.",
         "contribution": "Memberikan wawasan dari data percakapan WhatsApp yang tidak terstruktur.",
