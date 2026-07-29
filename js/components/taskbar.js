@@ -6,6 +6,7 @@ import { renderProjectsWindow } from './projectsWindow.js';
 import { renderExperiencesWindow } from './experiencesWindow.js';
 import { renderResearchWindow } from './researchWindow.js';
 import { renderContactWindow } from './contactWindow.js';
+import { renderCVWindow } from './cvWindow.js';
 import { openWindow } from './windowManager.js';
 
 export function initTaskbar(portfolioData) {
@@ -34,6 +35,9 @@ export function initTaskbar(portfolioData) {
         </div>
       </div>
 
+      <div class="start-menu-item" id="sm-cv">
+        <img src="assets/icons/pdf.svg" alt="icon"> Curriculum Vitae (CV.pdf)
+      </div>
       <div class="start-menu-item" id="sm-about">
         <img src="assets/icons/document.svg" alt="icon"> About Me
       </div>
@@ -61,6 +65,7 @@ export function initTaskbar(portfolioData) {
     `;
 
     // Bind Start Menu Item Handlers
+    document.getElementById('sm-cv')?.addEventListener('click', () => { closeStartMenu(); renderCVWindow(); });
     document.getElementById('sm-about')?.addEventListener('click', () => { closeStartMenu(); renderAboutWindow(portfolioData); });
     document.getElementById('sm-projects')?.addEventListener('click', () => { closeStartMenu(); renderProjectsWindow(portfolioData); });
     document.getElementById('sm-experiences')?.addEventListener('click', () => { closeStartMenu(); renderExperiencesWindow(portfolioData); });

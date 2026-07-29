@@ -1,5 +1,26 @@
 [
     {
+        "screenshot": "images/projects/nyetir.png",
+        "name": "Nyetir",
+        "description": "Simulasi parkir mobil/truk",
+        "contribution": "dapet gambaran nyetir",
+        "tech": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ],
+        "links": [
+            {
+                "type": "live",
+                "url": "https://atiohaidar.github.io/Nyetir/"
+            },
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/Nyetir"
+            }
+        ]
+    },
+    {
         "screenshot": "images/projects/belajar_bahasa.png",
         "name": "Belajar Bahasa",
         "description": "web game pembelajaran Bahasa yang  menggabungkan penjelasan konsep dan soal untuk membangun pemahaman mendalam daripada sekadar penghafalan.",

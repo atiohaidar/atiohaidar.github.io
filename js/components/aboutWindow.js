@@ -1,6 +1,7 @@
 // AboutWindow Renderer: Renders About Me content using about.json, profile.json, and PP-Tio.jpg photo
 
 import { openWindow } from './windowManager.js';
+import { renderCVWindow } from './cvWindow.js';
 
 export function renderAboutWindow(data) {
   const { profile = {}, about = {} } = data;
@@ -27,10 +28,17 @@ export function renderAboutWindow(data) {
     <div class="win-content-scroll">
       <div class="profile-header">
         <img src="public/PP-Tio.jpg" alt="${profile.name || 'Tio Haidar Hanif'}" class="profile-avatar">
-        <div>
-          <h2 style="font-size: 16px; color: #000080; margin-bottom: 2px;">${profile.name || 'Tio Haidar Hanif'}</h2>
-          <p style="font-size: 11px; font-weight: bold; color: #000080; margin-top: 2px;">${profile.heroTagline || 'Driven By Curiosity'}</p>
-          <p style="font-size: 11px; color: #404040; margin-top: 4px; line-height: 1.4;">${profile.heroBio || ''}</p>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h2 style="font-size: 16px; color: #000080; margin-bottom: 2px;">${profile.name || 'Tio Haidar Hanif'}</h2>
+              <p style="font-size: 11px; font-weight: bold; color: #000080; margin-top: 2px;">${profile.heroTagline || 'Driven By Curiosity'}</p>
+            </div>
+            <button id="about-open-cv-btn" class="win-btn" style="padding: 4px 10px; font-size: 11px; color: #000080; font-weight: bold; display: inline-flex; align-items: center; gap: 4px;">
+              📄 View CV (PDF)
+            </button>
+          </div>
+          <p style="font-size: 11px; color: #404040; margin-top: 6px; line-height: 1.4;">${profile.heroBio || ''}</p>
         </div>
       </div>
 
@@ -87,12 +95,16 @@ export function renderAboutWindow(data) {
     </div>
   `;
 
-  openWindow({
+  const winEl = openWindow({
     id: 'about-me',
     title: 'About_Me.txt - Notepad',
     icon: 'assets/icons/document.svg',
     contentHTML,
     width: 720,
     height: 560
+  });
+
+  winEl.querySelector('#about-open-cv-btn')?.addEventListener('click', () => {
+    renderCVWindow();
   });
 }

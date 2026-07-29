@@ -6,6 +6,7 @@ import { renderExperiencesWindow } from './experiencesWindow.js';
 import { renderResearchWindow } from './researchWindow.js';
 import { renderContactWindow } from './contactWindow.js';
 import { renderDisplayPropertiesWindow } from './displayPropertiesWindow.js';
+import { renderCVWindow } from './cvWindow.js';
 import { openWindow } from './windowManager.js';
 
 export function initDesktopIcons(portfolioData) {
@@ -13,6 +14,12 @@ export function initDesktopIcons(portfolioData) {
   if (!desktopContainer) return;
 
   const iconConfigs = [
+    {
+      id: 'cv',
+      label: 'Curriculum Vitae',
+      icon: 'assets/icons/pdf.svg',
+      action: () => renderCVWindow()
+    },
     {
       id: 'projects',
       label: 'My Projects',

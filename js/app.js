@@ -4,6 +4,7 @@ import { loadAllData } from './data/dataLoader.js';
 import { initDesktopIcons } from './components/desktopIcons.js';
 import { initTaskbar } from './components/taskbar.js';
 import { renderProjectsWindow } from './components/projectsWindow.js';
+import { renderCVWindow } from './components/cvWindow.js';
 import { openWindow, closeWindow } from './components/windowManager.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -39,6 +40,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div>
             <strong style="font-size: 13px; color: #000080;">📌 Navigation Guide:</strong>
             <ul style="padding-left: 18px; margin-top: 8px; font-size: 13px; line-height: 1.65; color: #222;">
+              <li>Click <strong style="color: #000080;">"Curriculum Vitae"</strong> to view or download Tio's CV inside the app.</li>
               <li>Click or Double-click <strong style="color: #000080;">"My Projects"</strong> to view software repositories &amp; live demos.</li>
               <li>Open <strong style="color: #000080;">"About_Me.txt"</strong> to learn about background &amp; core values.</li>
               <li>Check <strong style="color: #000080;">"Experiences.doc"</strong> for academic &amp; teaching assistant history.</li>
@@ -46,15 +48,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             </ul>
           </div>
 
-          <div style="margin-top: 10px; text-align: center;">
-            <button id="welcome-explore-btn" class="win-btn" style="padding: 8px 28px; font-size: 13px;">
+          <div style="margin-top: 10px; text-align: center; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button id="welcome-cv-btn" class="win-btn" style="padding: 8px 20px; font-size: 13px; color: #000080; font-weight: bold; display: inline-flex; align-items: center; gap: 6px;">
+              📄 View CV (PDF)
+            </button>
+            <button id="welcome-explore-btn" class="win-btn" style="padding: 8px 24px; font-size: 13px;">
               🚀 Let's Explore!
             </button>
           </div>
         </div>
       `,
-      width: 520,
-      height: 400
+      width: 540,
+      height: 420
+    });
+
+    winEl.querySelector('#welcome-cv-btn')?.addEventListener('click', () => {
+      renderCVWindow();
     });
 
     winEl.querySelector('#welcome-explore-btn')?.addEventListener('click', () => {
