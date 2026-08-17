@@ -1,5 +1,37 @@
 [
     {
+        "screenshot": "images/projects/belanja.png",
+        "name": "Belanja",
+        "description": "Aplikasi berbasis suara untuk mencatat belanjaan",
+        "contribution": "",
+        "links": [
+            {
+                "type": "live",
+                "url": "https://atiohaidar.github.io/belanja/"
+            },
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/belanja"
+            }
+        ]
+    },
+    {
+        "screenshot": "images/projects/spontan-ngomong.png",
+        "name": "Spontan Ngomong",
+        "description": "Aplikasi web sederhana untuk melatih kemampuan berbicara spontan (spontaneous speaking) menggunakan topik atau pertanyaan acak.  dibuat dengan mudah digunakan ketika berkendara, maupun menggunakan laptop.",
+        "contribution": "",
+        "links": [
+            {
+                "type": "live",
+                "url": "https://atiohaidar.github.io/spontan-ngomong/"
+            },
+            {
+                "type": "github",
+                "url": "https://github.com/atiohaidar/spontan-ngomong"
+            }
+        ]
+    },
+    {
         "screenshot": "images/projects/nyetir.png",
         "name": "Nyetir",
         "description": "Simulasi parkir mobil/truk",
