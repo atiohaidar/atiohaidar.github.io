@@ -29,11 +29,12 @@ export function renderProjectsWindow(data) {
     const techTags = (p.tech || []).slice(0, 3).join(', ');
     return `
       <div class="compact-project-row" data-project-idx="${projects.indexOf(p)}">
-        <div>
-          <strong style="font-size: 13px;">📄 ${p.name}</strong>
-          <span style="font-size: 11px; color: #555; margin-left: 8px;">[${techTags}]</span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <img src="assets/icons/document.svg" width="14" height="14" alt="doc">
+          <strong style="font-size: 13px;">${p.name}</strong>
+          <span style="font-size: 11px; color: #555; margin-left: 4px;">[${techTags}]</span>
         </div>
-        <span style="font-size: 11px; font-weight: bold; color: #000080;">View Details ➔</span>
+        <span style="font-size: 11px; font-weight: bold; color: #000080;">Properties...</span>
       </div>
     `;
   }).join('');
@@ -46,7 +47,7 @@ export function renderProjectsWindow(data) {
         <p>Explore ${projects.length} software projects, applications, &amp; research experiments.</p>
         
         <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 3px; font-size: 11px; margin-top: auto; line-height: 1.45;">
-          <strong>💡 Guide:</strong><br>
+          <strong>Explorer Guide:</strong><br>
           • Featured projects with screenshots are displayed at the top.<br>
           • Click any item to open its full properties dialog.
         </div>
@@ -55,14 +56,14 @@ export function renderProjectsWindow(data) {
       <!-- Right Explorer Content Grid -->
       <div class="win-explorer-content">
         <div>
-          <div class="projects-section-title">⭐ Featured Projects (${featuredProjects.length})</div>
+          <div class="projects-section-title">Featured Projects (${featuredProjects.length})</div>
           <div class="projects-grid" style="margin-top: 8px;">
             ${featuredHTML}
           </div>
         </div>
 
         <div style="margin-top: 12px;">
-          <div class="projects-section-title">📂 Other Repositories &amp; Projects (${compactProjects.length})</div>
+          <div class="projects-section-title">Other Repositories &amp; Projects (${compactProjects.length})</div>
           <div class="compact-projects-list" style="margin-top: 8px;">
             ${compactHTML}
           </div>

@@ -7,19 +7,21 @@ export function renderResearchWindow(data) {
 
   const itemsHTML = research.map(item => {
     const typeBadges = {
-      'Proceeding': '📜 Proceeding',
-      'Skripsi': '🎓 Skripsi / Thesis',
-      'Sharing': '💡 Tech Sharing'
+      'Proceeding': 'Proceeding',
+      'Skripsi': 'Skripsi / Thesis',
+      'Sharing': 'Tech Sharing'
     };
     const badgeText = typeBadges[item.type] || item.type;
 
     const linksHTML = (item.links || []).map(link => {
       const isDoi = link.type?.toLowerCase() === 'doi';
-      const labelText = isDoi ? '📄 Read DOI Publication' : '🌐 Read Article / Repository';
+      const icon = isDoi ? 'assets/icons/document.svg' : 'assets/icons/globe.svg';
+      const labelText = isDoi ? 'Read DOI Publication' : 'Read Article / Repository';
 
       return `
         <a href="${link.url}" target="_blank" rel="noopener" class="win-btn" style="text-decoration: none; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px;">
-          ${labelText} ➔
+          <img src="${icon}" width="14" height="14" alt="icon">
+          <span>${labelText}</span>
         </a>
       `;
     }).join('');
@@ -56,7 +58,7 @@ export function renderResearchWindow(data) {
   const contentHTML = `
     <div class="win-content-scroll" style="padding: 20px;">
       <h3 style="font-size: 16px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 6px; margin-bottom: 16px; font-weight: bold;">
-        🧪 Research, Publications &amp; Tech Sharing
+        Research, Publications &amp; Tech Sharing
       </h3>
       ${itemsHTML}
     </div>

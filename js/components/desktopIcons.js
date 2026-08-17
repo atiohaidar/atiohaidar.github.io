@@ -7,13 +7,15 @@ import { renderResearchWindow } from './researchWindow.js';
 import { renderContactWindow } from './contactWindow.js';
 import { renderDisplayPropertiesWindow } from './displayPropertiesWindow.js';
 import { renderCVWindow } from './cvWindow.js';
-import { openWindow } from './windowManager.js';
 
 export function initDesktopIcons(portfolioData) {
   const desktopContainer = document.getElementById('desktop');
   if (!desktopContainer) return;
 
-  const iconConfigs = [
+  desktopContainer.innerHTML = '';
+
+  // Core System Icons Configuration
+  const systemIcons = [
     {
       id: 'cv',
       label: 'Curriculum Vitae',
@@ -52,14 +54,15 @@ export function initDesktopIcons(portfolioData) {
     }
   ];
 
-  desktopContainer.innerHTML = '';
-
-  iconConfigs.forEach(cfg => {
+  // Render System Icons
+  systemIcons.forEach(cfg => {
     const iconEl = document.createElement('div');
-    iconEl.className = 'desktop-icon';
+    iconEl.className = 'desktop-icon system-icon';
     iconEl.id = `icon-${cfg.id}`;
     iconEl.innerHTML = `
-      <img src="${cfg.icon}" class="desktop-icon-img" alt="${cfg.label}">
+      <div class="desktop-icon-img-wrapper">
+        <img src="${cfg.icon}" class="desktop-icon-img" alt="${cfg.label}">
+      </div>
       <span class="desktop-icon-label">${cfg.label}</span>
     `;
 
@@ -70,7 +73,7 @@ export function initDesktopIcons(portfolioData) {
       document.querySelectorAll('.desktop-icon').forEach(el => el.classList.remove('selected'));
       iconEl.classList.add('selected');
 
-      // On mobile screens, single click directly opens the window
+      // On mobile, single click triggers action
       if (window.innerWidth <= 768) {
         cfg.action();
       }
@@ -91,7 +94,7 @@ export function initDesktopIcons(portfolioData) {
     }
   });
 
-  // Desktop Right-Click Context Menu
+  // Desktop Right-Click Context Menu (Empty area)
   desktopContainer.addEventListener('contextmenu', (e) => {
     e.preventDefault();
     closeContextMenu();
@@ -99,16 +102,28 @@ export function initDesktopIcons(portfolioData) {
     const menu = document.createElement('div');
     menu.id = 'desktop-context-menu';
     menu.className = 'desktop-context-menu win-bevel-out';
-    menu.style.top = `${e.clientY}px`;
-    menu.style.left = `${e.clientX}px`;
+    menu.style.top = `${Math.min(e.clientY, window.innerHeight - 180)}px`;
+    menu.style.left = `${Math.min(e.clientX, window.innerWidth - 220)}px`;
 
     menu.innerHTML = `
-      <div class="context-menu-item" id="ctx-arrange">Arrange Icons</div>
-      <div class="context-menu-item" id="ctx-refresh">Refresh Desktop</div>
+      <div class="context-menu-item" id="ctx-arrange">
+        <img src="assets/icons/folder.svg" width="14" height="14" alt="icon">
+        <span>Arrange Icons</span>
+      </div>
+      <div class="context-menu-item" id="ctx-refresh">
+        <img src="assets/icons/properties.svg" width="14" height="14" alt="icon">
+        <span>Refresh Desktop</span>
+      </div>
       <div class="context-menu-divider"></div>
-      <div class="context-menu-item" id="ctx-about">About Me (Profile)</div>
+      <div class="context-menu-item" id="ctx-about">
+        <img src="assets/icons/user.svg" width="14" height="14" alt="icon">
+        <span>About Me (Profile)</span>
+      </div>
       <div class="context-menu-divider"></div>
-      <div class="context-menu-item" id="ctx-properties">Properties (Display)</div>
+      <div class="context-menu-item" id="ctx-properties">
+        <img src="assets/icons/properties.svg" width="14" height="14" alt="icon">
+        <span>Properties (Display)</span>
+      </div>
     `;
 
     document.body.appendChild(menu);

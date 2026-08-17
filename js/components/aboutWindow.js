@@ -34,8 +34,8 @@ export function renderAboutWindow(data) {
               <h2 style="font-size: 16px; color: #000080; margin-bottom: 2px;">${profile.name || 'Tio Haidar Hanif'}</h2>
               <p style="font-size: 11px; font-weight: bold; color: #000080; margin-top: 2px;">${profile.heroTagline || 'Driven By Curiosity'}</p>
             </div>
-            <button id="about-open-cv-btn" class="win-btn" style="padding: 4px 10px; font-size: 11px; color: #000080; font-weight: bold; display: inline-flex; align-items: center; gap: 4px;">
-              📄 View CV (PDF)
+            <button id="about-open-cv-btn" class="win-btn" style="padding: 4px 10px; font-size: 11px; color: #000080; font-weight: bold; display: inline-flex; align-items: center; gap: 6px;">
+              <img src="assets/icons/pdf.svg" width="14" height="14" alt="CV"> View CV (PDF)
             </button>
           </div>
           <p style="font-size: 11px; color: #404040; margin-top: 6px; line-height: 1.4;">${profile.heroBio || ''}</p>
@@ -43,8 +43,8 @@ export function renderAboutWindow(data) {
       </div>
 
       <div style="margin-bottom: 16px;">
-        <h3 style="font-size: 13px; color: #000080; border-bottom: 1px solid #c0c0c0; padding-bottom: 4px; margin-bottom: 10px;">
-          👨‍💻 Professional Overview
+        <h3 style="font-size: 13px; color: #000080; border-bottom: 1px solid #c0c0c0; padding-bottom: 4px; margin-bottom: 10px; font-weight: bold;">
+          Professional Overview
         </h3>
         ${paragraphsHTML}
       </div>
@@ -52,13 +52,13 @@ export function renderAboutWindow(data) {
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
         <div class="win-tab-body">
           <h4 style="font-size: 12px; color: #000080; margin-bottom: 8px; font-weight: bold;">
-            💡 Core Values
+            Core Values
           </h4>
           ${coreValuesHTML}
         </div>
         <div class="win-tab-body">
           <h4 style="font-size: 12px; color: #000080; margin-bottom: 8px; font-weight: bold;">
-            🎯 Personal Focus &amp; Interests
+            Personal Focus &amp; Interests
           </h4>
           ${interestsHTML}
         </div>
@@ -66,7 +66,7 @@ export function renderAboutWindow(data) {
 
       ${profile.contactPitch ? `
         <div style="background-color: #f8f9fa; border-left: 3px solid #000080; padding: 10px; margin-bottom: 16px; font-size: 11px; color: #333; line-height: 1.4;">
-          💬 <em>"${profile.contactPitch}"</em>
+          <em>"${profile.contactPitch}"</em>
         </div>
       ` : ''}
 

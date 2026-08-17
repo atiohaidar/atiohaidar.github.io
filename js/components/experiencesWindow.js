@@ -28,7 +28,7 @@ export function renderExperiencesWindow(data) {
 
   const orgHTML = rekamJejak.map(item => `
     <div style="background-color: #ffffff; border: 1px solid #c0c0c0; padding: 10px; margin-bottom: 10px;">
-      <strong style="font-size: 13px; color: #000080;">🏛️ ${item.name} (${item.startDate || item['start-date'] || '2021'} - ${item.endDate || item['end-date'] || '2025'})</strong>
+      <strong style="font-size: 13px; color: #000080;">${item.name} (${item.startDate || item['start-date'] || '2021'} - ${item.endDate || item['end-date'] || '2025'})</strong>
       <ul style="padding-left: 20px; margin-top: 6px; font-size: 12px; color: #222; line-height: 1.45;">
         ${(item.participation || []).map(p => `<li>${p}</li>`).join('')}
       </ul>
@@ -38,22 +38,22 @@ export function renderExperiencesWindow(data) {
   const contentHTML = `
     <div class="win-content-scroll">
       <div style="margin-bottom: 16px;">
-        <h3 style="font-size: 13px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 4px; margin-bottom: 10px;">
-          🎓 Education &amp; Degree
+        <h3 style="font-size: 13px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 4px; margin-bottom: 10px; font-weight: bold;">
+          Education &amp; Degree
         </h3>
         ${eduHTML}
       </div>
 
       <div style="margin-bottom: 16px;">
-        <h3 style="font-size: 13px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 4px; margin-bottom: 10px;">
-          💼 Academic &amp; Work Experience
+        <h3 style="font-size: 13px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 4px; margin-bottom: 10px; font-weight: bold;">
+          Academic &amp; Work Experience
         </h3>
         ${expHTML}
       </div>
 
       <div>
-        <h3 style="font-size: 13px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 4px; margin-bottom: 10px;">
-          👥 Organizational Activity / Rekam Jejak
+        <h3 style="font-size: 13px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 4px; margin-bottom: 10px; font-weight: bold;">
+          Organizational Activity / Rekam Jejak
         </h3>
         ${orgHTML}
       </div>

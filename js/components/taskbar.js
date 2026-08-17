@@ -1,4 +1,4 @@
-// Taskbar & Start Menu Controller
+// Taskbar & Start Menu Controller with Instant Search
 
 import { playClickSound } from './clickSound.js';
 import { renderAboutWindow } from './aboutWindow.js';
@@ -8,6 +8,7 @@ import { renderResearchWindow } from './researchWindow.js';
 import { renderContactWindow } from './contactWindow.js';
 import { renderCVWindow } from './cvWindow.js';
 import { openWindow } from './windowManager.js';
+import { getPixelatedImageUrl } from '../utils/pixelate.js';
 
 export function initTaskbar(portfolioData) {
   const startBtn = document.getElementById('start-btn');
@@ -15,12 +16,79 @@ export function initTaskbar(portfolioData) {
   const clockEl = document.getElementById('clock-display');
   const startMenuList = document.getElementById('start-menu-list');
 
-  // Customize Start Button Image with PP-Tio.jpg as requested by user
+  // Customize Start Button Image with PP-Tio.jpg
   if (startBtn) {
     startBtn.innerHTML = `
       <img src="public/PP-Tio.jpg" alt="Tio Avatar" style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #000080; object-fit: cover;">
       Start
     `;
+  }
+
+  // Extract Live Web App Projects for "Programs" Submenu
+  const projects = portfolioData?.projects || [];
+  const liveProjects = projects.filter(p => p.links && p.links.some(l => l.type === 'live'));
+
+  // Function to render items in submenu list
+  function renderSubmenuItems(itemsList, container) {
+    if (!container) return;
+
+    if (itemsList.length === 0) {
+      container.innerHTML = `
+        <div class="start-submenu-empty">
+          <img src="assets/icons/properties.svg" width="16" height="16" alt="not found">
+          <span>No matching web apps found.</span>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = itemsList.map((project, idx) => {
+      const liveLink = project.links.find(l => l.type === 'live');
+      const hasScreenshot = Boolean(project.screenshot);
+      const iconSrc = hasScreenshot ? `public/${project.screenshot}` : 'assets/icons/ie.svg';
+      const slug = (project.name || `proj-${idx}`).toLowerCase().replace(/[^a-z0-9]/g, '-');
+      const techPreview = (project.tech || []).slice(0, 2).join(', ');
+
+      return `
+        <div class="start-submenu-item" data-proj-id="${slug}" data-url="${liveLink?.url || ''}" title="${project.name}">
+          <div class="start-submenu-icon-box">
+            <img src="${iconSrc}" class="${hasScreenshot ? 'submenu-pixel-img' : 'submenu-default-img'}" alt="${project.name}" loading="lazy">
+          </div>
+          <div class="start-submenu-text">
+            <span class="start-submenu-title">${project.name}</span>
+            ${techPreview ? `<span class="start-submenu-subtitle">${techPreview}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Apply pixelation asynchronously
+    itemsList.forEach((project, idx) => {
+      if (project.screenshot) {
+        const slug = (project.name || `proj-${idx}`).toLowerCase().replace(/[^a-z0-9]/g, '-');
+        const itemEl = container.querySelector(`[data-proj-id="${slug}"] img`);
+        if (itemEl) {
+          getPixelatedImageUrl(`public/${project.screenshot}`, 26, 20).then(pixelatedUrl => {
+            if (pixelatedUrl && itemEl) {
+              itemEl.src = pixelatedUrl;
+            }
+          });
+        }
+      }
+    });
+
+    // Attach click listeners to launch apps
+    container.querySelectorAll('.start-submenu-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const url = item.getAttribute('data-url');
+        if (url) {
+          playClickSound();
+          closeStartMenu();
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      });
+    });
   }
 
   // Populate Start Menu Items
@@ -35,14 +103,47 @@ export function initTaskbar(portfolioData) {
         </div>
       </div>
 
+      <!-- Programs (All Web Apps) Flyout Menu -->
+      <div class="start-menu-item has-submenu" id="sm-programs">
+        <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
+          <img src="assets/icons/folder.svg" alt="icon"> <span>Programs</span>
+        </div>
+        <span class="start-menu-arrow">▶</span>
+
+        <div class="start-submenu win-bevel-out" id="start-programs-submenu">
+          <div class="start-submenu-header">
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              <img src="assets/icons/ie.svg" width="14" height="14" alt="Web Apps">
+              <span>Live Web Apps</span>
+            </span>
+            <span id="programs-count-badge" style="font-size: 10px; background: rgba(255,255,255,0.25); padding: 1px 6px; border-radius: 2px;">${liveProjects.length}</span>
+          </div>
+
+          <!-- Real-Time Search Box inside Programs -->
+          <div class="start-search-container">
+            <div class="start-search-box">
+              <input type="text" id="start-programs-search" placeholder="Search app or tech (e.g. game, react)..." autocomplete="off" spellcheck="false">
+              <button id="start-search-clear" class="start-search-clear" title="Clear Search">✕</button>
+            </div>
+          </div>
+
+          <!-- List of Programs -->
+          <div class="start-submenu-list" id="start-programs-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="start-menu-divider"></div>
+
       <div class="start-menu-item" id="sm-cv">
         <img src="assets/icons/pdf.svg" alt="icon"> Curriculum Vitae (CV.pdf)
       </div>
       <div class="start-menu-item" id="sm-about">
-        <img src="assets/icons/document.svg" alt="icon"> About Me
+        <img src="assets/icons/user.svg" alt="icon"> About Me
       </div>
       <div class="start-menu-item" id="sm-projects">
-        <img src="assets/icons/folder.svg" alt="icon"> My Projects
+        <img src="assets/icons/folder.svg" alt="icon"> My Projects (Explorer)
       </div>
       <div class="start-menu-item" id="sm-experiences">
         <img src="assets/icons/briefcase.svg" alt="icon"> Experiences &amp; Career
@@ -57,14 +158,98 @@ export function initTaskbar(portfolioData) {
       <div class="start-menu-divider"></div>
       
       <div class="start-menu-item" id="sm-credits">
-        ℹ️ About Portfolio OS (Credits)
+        <img src="assets/icons/info.svg" alt="icon"> About Portfolio OS (Credits)
       </div>
       <div class="start-menu-item" id="sm-close">
-        🚪 Close OS / Exit
+        <img src="assets/icons/shutdown.svg" alt="icon"> Shut Down OS...
       </div>
     `;
 
-    // Bind Start Menu Item Handlers
+    const listContainer = document.getElementById('start-programs-list');
+    const searchInput = document.getElementById('start-programs-search');
+    const clearBtn = document.getElementById('start-search-clear');
+    const countBadge = document.getElementById('programs-count-badge');
+
+    // Initial render of all live projects
+    renderSubmenuItems(liveProjects, listContainer);
+
+    // Live Search Filter Handler
+    const handleSearch = () => {
+      const query = (searchInput?.value || '').toLowerCase().trim();
+      
+      if (!query) {
+        renderSubmenuItems(liveProjects, listContainer);
+        if (countBadge) countBadge.textContent = `${liveProjects.length}`;
+        if (clearBtn) clearBtn.style.display = 'none';
+        return;
+      }
+
+      if (clearBtn) clearBtn.style.display = 'inline-block';
+
+      const filtered = liveProjects.filter(p => {
+        const nameMatch = (p.name || '').toLowerCase().includes(query);
+        const descMatch = (p.description || '').toLowerCase().includes(query);
+        const techMatch = (p.tech || []).some(t => t.toLowerCase().includes(query));
+        return nameMatch || descMatch || techMatch;
+      });
+
+      renderSubmenuItems(filtered, listContainer);
+      if (countBadge) countBadge.textContent = `${filtered.length} of ${liveProjects.length}`;
+    };
+
+    searchInput?.addEventListener('input', handleSearch);
+
+    // Stop click bubbling on search box so it doesn't close menu
+    searchInput?.addEventListener('click', (e) => e.stopPropagation());
+
+    // Enter key launches first result
+    searchInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const firstItem = listContainer?.querySelector('.start-submenu-item');
+        const url = firstItem?.getAttribute('data-url');
+        if (url) {
+          playClickSound();
+          closeStartMenu();
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      }
+    });
+
+    clearBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+        handleSearch();
+      }
+    });
+
+    // Dynamic Viewport Adjustment for Submenu
+    const smPrograms = document.getElementById('sm-programs');
+    const submenuEl = document.getElementById('start-programs-submenu');
+
+    const adjustSubmenuPosition = () => {
+      if (!submenuEl || window.innerWidth <= 768) return;
+      submenuEl.style.top = '0px';
+      submenuEl.style.bottom = 'auto';
+      
+      const rect = submenuEl.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 44) {
+        const overflow = rect.bottom - (window.innerHeight - 44);
+        submenuEl.style.top = `-${overflow + 8}px`;
+      }
+    };
+
+    smPrograms?.addEventListener('mouseenter', adjustSubmenuPosition);
+
+    // Mobile / Click toggle for Programs submenu
+    smPrograms?.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768 || e.target.closest('#sm-programs') === smPrograms) {
+        smPrograms.classList.toggle('open');
+      }
+    });
+
+    // Bind Core Start Menu Item Handlers
     document.getElementById('sm-cv')?.addEventListener('click', () => { closeStartMenu(); renderCVWindow(); });
     document.getElementById('sm-about')?.addEventListener('click', () => { closeStartMenu(); renderAboutWindow(portfolioData); });
     document.getElementById('sm-projects')?.addEventListener('click', () => { closeStartMenu(); renderProjectsWindow(portfolioData); });
@@ -101,13 +286,13 @@ export function initTaskbar(portfolioData) {
         console.log('Browser prevented tab close:', err);
       }
 
-      // If browser security prevents window.close(), display authentic retro CRT shutdown screen
+      // Authentic retro CRT shutdown screen
       document.body.innerHTML = `
         <div style="background-color: #000000; color: #ffaa00; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Tahoma', sans-serif; text-align: center; padding: 20px;">
           <h1 style="font-size: 26px; color: #ffaa00; margin-bottom: 14px; text-shadow: 2px 2px 4px #000;">It is now safe to close your browser tab.</h1>
           <p style="font-size: 15px; color: #cccccc; margin-bottom: 28px;">Windows Portfolio OS has been shut down.</p>
-          <button onclick="location.reload()" class="win-btn" style="padding: 10px 24px; font-size: 14px; font-weight: bold; cursor: pointer;">
-            🔄 Restart Portfolio OS
+          <button onclick="location.reload()" class="win-btn" style="padding: 10px 24px; font-size: 14px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+            <img src="assets/icons/shutdown.svg" width="16" height="16" alt="Restart"> Restart Portfolio OS
           </button>
         </div>
       `;
@@ -119,6 +304,7 @@ export function initTaskbar(portfolioData) {
     e.stopPropagation();
     playClickSound();
     startMenu.classList.toggle('open');
+    document.getElementById('sm-programs')?.classList.remove('open');
   });
 
   // Close Start Menu on click outside
@@ -130,6 +316,7 @@ export function initTaskbar(portfolioData) {
 
   function closeStartMenu() {
     startMenu?.classList.remove('open');
+    document.getElementById('sm-programs')?.classList.remove('open');
   }
 
   // Real-time Clock Timer
