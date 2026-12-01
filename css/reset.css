@@ -11,21 +11,25 @@ body {
   font-family: 'Tahoma', 'MS Sans Serif', Geneva, sans-serif;
   font-size: 12px;
   line-height: 1.4;
-  color: #000000;
-  background-color: #008080;
+  color: #28292b;
+  background-color: #292b2d;
+  background-image: url('../assets/portfolio-wallpaper.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
   overflow: hidden;
   height: 100vh;
   width: 100vw;
 }
 
 a {
-  color: #000080;
+  color: #5c6063;
   text-decoration: underline;
   cursor: pointer;
 }
 
 a:hover {
-  color: #1084d0;
+  color: #777c80;
 }
 
 button {

@@ -1,15 +1,15 @@
 /* Win98 Design System & Utility Tokens */
 
 :root {
-  --win-bg: #c0c0c0;
-  --win-bg-light: #e0e0e0;
-  --win-bg-dark: #808080;
+  --win-bg: #e5e5e3;
+  --win-bg-light: #f3f3f2;
+  --win-bg-dark: #a3a5a7;
   --win-highlight: #ffffff;
-  --win-shadow: #808080;
-  --win-dark-shadow: #000000;
-  --win-title-active: linear-gradient(90deg, #000080 0%, #1084d0 100%);
-  --win-title-inactive: linear-gradient(90deg, #808080 0%, #b0b0b0 100%);
-  --desktop-bg: #008080;
+  --win-shadow: #a3a5a7;
+  --win-dark-shadow: #28292b;
+  --win-title-active: linear-gradient(90deg, #5c6063 0%, #777c80 100%);
+  --win-title-inactive: linear-gradient(90deg, #a3a5a7 0%, #c7c9ca 100%);
+  --desktop-bg: #f3f3f2;
 }
 
 /* 3D Bevel Outset (Raised) */
@@ -35,7 +35,7 @@
 /* Win98 Classic Button */
 .win-btn {
   background-color: var(--win-bg);
-  color: #000000;
+  color: #28292b;
   padding: 8px 18px;
   font-size: 14px;
   font-weight: bold;
@@ -63,7 +63,7 @@
 }
 
 .win-btn:focus-visible {
-  outline: 1px dotted #000000;
+  outline: 1px dotted #28292b;
   outline-offset: -4px;
 }
 
@@ -82,7 +82,7 @@
 
 .win-window.inactive .win-titlebar {
   background: var(--win-title-inactive);
-  color: #c0c0c0;
+  color: #e5e5e3;
 }
 
 .win-titlebar-title {
@@ -111,7 +111,7 @@
   justify-content: center;
   font-size: 12px;
   font-weight: bold;
-  color: #000000;
+  color: #28292b;
   cursor: pointer;
 }
 

@@ -19,7 +19,7 @@ export function initTaskbar(portfolioData) {
   // Customize Start Button Image with PP-Tio.jpg
   if (startBtn) {
     startBtn.innerHTML = `
-      <img src="public/PP-Tio.jpg" alt="Tio Avatar" style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #000080; object-fit: cover;">
+      <img src="public/PP-Tio.jpg" alt="Tio Avatar" style="width: 18px; height: 18px; border-radius: 50%; border: 1px solid #5c6063; object-fit: cover;">
       Start
     `;
   }
@@ -95,11 +95,11 @@ export function initTaskbar(portfolioData) {
   if (startMenuList) {
     startMenuList.innerHTML = `
       <!-- User profile header card inside start menu -->
-      <div style="padding: 8px 12px; background: #e0e0e0; border-bottom: 1px solid #808080; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-        <img src="public/PP-Tio.jpg" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #000080; object-fit: cover;" alt="Avatar">
+      <div style="padding: 8px 12px; background: #f3f3f2; border-bottom: 1px solid #a3a5a7; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+        <img src="public/PP-Tio.jpg" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #5c6063; object-fit: cover;" alt="Avatar">
         <div>
-          <strong style="font-size: 11px; color: #000080; display: block;">Tio Haidar Hanif</strong>
-          <span style="font-size: 9px; color: #666;">Software Engineer</span>
+          <strong style="font-size: 11px; color: #5c6063; display: block;">Tio Haidar Hanif</strong>
+          <span style="font-size: 9px; color: #6c6f72;">Software Engineer</span>
         </div>
       </div>
 
@@ -265,9 +265,9 @@ export function initTaskbar(portfolioData) {
         icon: 'assets/icons/document.svg',
         contentHTML: `
           <div class="win-content-scroll" style="line-height: 1.6; font-size: 13px;">
-            <h3 style="color: #000080; margin-bottom: 8px;">Tio Haidar Hanif — Portfolio OS v1.0</h3>
+            <h3 style="color: #5c6063; margin-bottom: 8px;">Tio Haidar Hanif — Portfolio OS v1.0</h3>
             <p><strong>Design Inspiration:</strong> Inspired by Microsoft Windows 98 aesthetic. Windows is a registered trademark of Microsoft Corporation. This portfolio is a non-commercial personal project.</p>
-            <hr style="margin: 12px 0; border: 0; border-top: 1px solid #c0c0c0;">
+            <hr style="margin: 12px 0; border: 0; border-top: 1px solid #e5e5e3;">
             <p><strong>AI Assistance Attribution:</strong> ${portfolioData.profile?.copyright || 'Proses pembuatan web ini dibantu langsung oleh AI (Antigravity).'}</p>
           </div>
         `,
@@ -288,8 +288,8 @@ export function initTaskbar(portfolioData) {
 
       // Authentic retro CRT shutdown screen
       document.body.innerHTML = `
-        <div style="background-color: #000000; color: #ffaa00; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Tahoma', sans-serif; text-align: center; padding: 20px;">
-          <h1 style="font-size: 26px; color: #ffaa00; margin-bottom: 14px; text-shadow: 2px 2px 4px #000;">It is now safe to close your browser tab.</h1>
+        <div style="background-color: #28292b; color: #c7c9ca; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Tahoma', sans-serif; text-align: center; padding: 20px;">
+          <h1 style="font-size: 26px; color: #c7c9ca; margin-bottom: 14px; text-shadow: 2px 2px 4px #28292b;">It is now safe to close your browser tab.</h1>
           <p style="font-size: 15px; color: #cccccc; margin-bottom: 28px;">Windows Portfolio OS has been shut down.</p>
           <button onclick="location.reload()" class="win-btn" style="padding: 10px 24px; font-size: 14px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
             <img src="assets/icons/shutdown.svg" width="16" height="16" alt="Restart"> Restart Portfolio OS

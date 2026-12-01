@@ -27,23 +27,23 @@ export function renderResearchWindow(data) {
     }).join('');
 
     return `
-      <div style="background-color: #f8f9fa; border: 1px solid #c0c0c0; padding: 16px; margin-bottom: 16px; box-shadow: 1px 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 8px;">
+      <div style="background-color: #f3f3f2; border: 1px solid #e5e5e3; padding: 16px; margin-bottom: 16px; box-shadow: 1px 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 8px;">
         <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 11px; font-weight: bold; background-color: #000080; color: #ffffff; padding: 3px 10px; border-radius: 2px;">
+          <span style="font-size: 11px; font-weight: bold; background-color: #5c6063; color: #ffffff; padding: 3px 10px; border-radius: 2px;">
             ${badgeText}
           </span>
         </div>
 
-        <h4 style="font-size: 16px; color: #000080; line-height: 1.4; margin-top: 2px; font-weight: bold;">
+        <h4 style="font-size: 16px; color: #5c6063; line-height: 1.4; margin-top: 2px; font-weight: bold;">
           ${item.title}
         </h4>
         
-        <p style="font-size: 13px; color: #222; line-height: 1.5;">
+        <p style="font-size: 13px; color: #28292b; line-height: 1.5;">
           ${item.description || ''}
         </p>
         
         ${item.contribution ? `
-          <div style="font-size: 12.5px; color: #222; background-color: #e0f2fe; border-left: 4px solid #0284c7; padding: 10px 12px; margin-top: 4px; line-height: 1.45;">
+          <div style="font-size: 12.5px; color: #28292b; background-color: #eceeef; border-left: 4px solid #0284c7; padding: 10px 12px; margin-top: 4px; line-height: 1.45;">
             <strong style="color: #0369a1;">Contribution:</strong> ${item.contribution}
           </div>
         ` : ''}
@@ -57,7 +57,7 @@ export function renderResearchWindow(data) {
 
   const contentHTML = `
     <div class="win-content-scroll" style="padding: 20px;">
-      <h3 style="font-size: 16px; color: #000080; border-bottom: 2px solid #000080; padding-bottom: 6px; margin-bottom: 16px; font-weight: bold;">
+      <h3 style="font-size: 16px; color: #5c6063; border-bottom: 2px solid #5c6063; padding-bottom: 6px; margin-bottom: 16px; font-weight: bold;">
         Research, Publications &amp; Tech Sharing
       </h3>
       ${itemsHTML}

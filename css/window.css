@@ -53,7 +53,7 @@
 
 .win-explorer-sidebar {
   width: 220px;
-  background: linear-gradient(180deg, #1084d0 0%, #000080 100%);
+  background: linear-gradient(180deg, #777c80 0%, #5c6063 100%);
   color: #ffffff;
   padding: 18px 14px;
   display: flex;
@@ -86,8 +86,8 @@
 .projects-section-title {
   font-size: 14px;
   font-weight: bold;
-  color: #000080;
-  border-bottom: 2px solid #000080;
+  color: #5c6063;
+  border-bottom: 2px solid #5c6063;
   padding-bottom: 4px;
   margin-top: 8px;
 }
@@ -99,8 +99,8 @@
 }
 
 .project-card {
-  background-color: #f8f9fa;
-  border: 1px solid #c0c0c0;
+  background-color: #f3f3f2;
+  border: 1px solid #e5e5e3;
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -111,26 +111,26 @@
 
 .project-card:hover {
   background-color: #ffffff;
-  border-color: #000080;
+  border-color: #5c6063;
 }
 
 .project-card-thumb {
   width: 100%;
   height: 120px;
   object-fit: cover;
-  border: 1px solid #808080;
-  background-color: #e0e0e0;
+  border: 1px solid #a3a5a7;
+  background-color: #f3f3f2;
 }
 
 .project-card-title {
   font-weight: bold;
   font-size: 13px;
-  color: #000080;
+  color: #5c6063;
 }
 
 .project-card-desc {
   font-size: 11px;
-  color: #404040;
+  color: #5f6265;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -147,11 +147,11 @@
 
 .tech-tag {
   background-color: var(--win-bg);
-  color: #000080;
+  color: #5c6063;
   font-size: 10px;
   font-weight: bold;
   padding: 2px 6px;
-  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #a3a5a7;
 }
 
 /* Compact Projects List */
@@ -166,18 +166,18 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 10px;
-  background-color: #f8f9fa;
-  border: 1px solid #e0e0e0;
+  background-color: #f3f3f2;
+  border: 1px solid #f3f3f2;
   cursor: pointer;
 }
 
 .compact-project-row:hover {
-  background-color: #000080;
+  background-color: #5c6063;
   color: #ffffff;
 }
 
 .compact-project-row:hover .project-card-desc {
-  color: #d0e8ff;
+  color: #eceeef;
 }
 
 /* Project Detail Properties Window */
@@ -197,7 +197,7 @@
   width: 100%;
   max-height: 220px;
   object-fit: cover;
-  border: 2px solid #808080;
+  border: 2px solid #a3a5a7;
 }
 
 .detail-actions {
@@ -223,7 +223,7 @@
   align-items: center;
   gap: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #c0c0c0;
+  border-bottom: 1px solid #e5e5e3;
   margin-bottom: 12px;
 }
 
@@ -232,6 +232,6 @@
   height: 80px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #000080;
+  border: 2px solid #5c6063;
   box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
 }

@@ -29,12 +29,12 @@ export function renderProjectDetailWindow(project) {
           ${screenshotPath ? `
             <img src="${screenshotPath}" alt="${project.name}" class="project-detail-img">
           ` : `
-            <div style="height: 180px; background-color: #e0e0e0; border: 2px solid #808080; display: flex; align-items: center; justify-content: center; color: #666; font-size: 11px;">
+            <div style="height: 180px; background-color: #f3f3f2; border: 2px solid #a3a5a7; display: flex; align-items: center; justify-content: center; color: #6c6f72; font-size: 11px;">
               [ No Screenshot Preview Available ]
             </div>
           `}
           <div>
-            <strong style="font-size: 12px; color: #000080;">Technologies:</strong>
+            <strong style="font-size: 12px; color: #5c6063;">Technologies:</strong>
             <div class="project-tech-tags" style="margin-top: 4px;">
               ${techTagsHTML}
             </div>
@@ -43,20 +43,20 @@ export function renderProjectDetailWindow(project) {
 
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <div>
-            <h3 style="font-size: 16px; color: #000080; margin-bottom: 2px;">${project.name}</h3>
-            <p style="font-size: 11px; color: #555; font-style: italic;">Application Details &amp; Specifications</p>
+            <h3 style="font-size: 16px; color: #5c6063; margin-bottom: 2px;">${project.name}</h3>
+            <p style="font-size: 11px; color: #5f6265; font-style: italic;">Application Details &amp; Specifications</p>
           </div>
 
-          <div style="background-color: #ffffff; border: 1px solid #808080; padding: 12px; font-size: 13px; line-height: 1.5; color: #222; flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;">
+          <div style="background-color: #ffffff; border: 1px solid #a3a5a7; padding: 12px; font-size: 13px; line-height: 1.5; color: #28292b; flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;">
             <div>
-              <strong style="color: #000080;">Description:</strong>
-              <p style="margin-top: 4px; color: #222;">${project.description || 'No detailed description provided.'}</p>
+              <strong style="color: #5c6063;">Description:</strong>
+              <p style="margin-top: 4px; color: #28292b;">${project.description || 'No detailed description provided.'}</p>
             </div>
             
             ${project.contribution ? `
-              <div style="border-top: 1px dashed #c0c0c0; padding-top: 8px;">
-                <strong style="color: #000080;">Contribution / Highlight:</strong>
-                <p style="margin-top: 4px; color: #222;">${project.contribution}</p>
+              <div style="border-top: 1px dashed #e5e5e3; padding-top: 8px;">
+                <strong style="color: #5c6063;">Contribution / Highlight:</strong>
+                <p style="margin-top: 4px; color: #28292b;">${project.contribution}</p>
               </div>
             ` : ''}
           </div>

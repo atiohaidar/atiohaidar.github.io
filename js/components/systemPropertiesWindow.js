@@ -13,7 +13,7 @@ export function renderSystemPropertiesWindow(data) {
       <div style="display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px;">
         <img src="assets/icons/computer.svg" width="48" height="48" alt="System">
         <div>
-          <h3 style="color: #000080; font-size: 13px;">System:</h3>
+          <h3 style="color: #5c6063; font-size: 13px;">System:</h3>
           <p>Microsoft Windows 98 Second Edition</p>
           <p>Portfolio OS Version 4.10.2222 A</p>
           <p style="margin-top: 8px;"><strong>Registered to:</strong></p>
@@ -22,8 +22,8 @@ export function renderSystemPropertiesWindow(data) {
         </div>
       </div>
 
-      <div style="border-top: 1px solid #808080; padding-top: 12px; margin-top: 12px;">
-        <h3 style="color: #000080; font-size: 12px; margin-bottom: 4px;">Computer Specifications:</h3>
+      <div style="border-top: 1px solid #a3a5a7; padding-top: 12px; margin-top: 12px;">
+        <h3 style="color: #5c6063; font-size: 12px; margin-bottom: 4px;">Computer Specifications:</h3>
         <p>• <strong>Developer Profile:</strong> AI-Augmented Software Engineer</p>
         <p>• <strong>Tagline:</strong> "${profile.heroTagline || 'Driven By Curiosity'}"</p>
         <p>• <strong>Primary Engine:</strong> Vanilla HTML5, CSS3, ES6 JavaScript</p>

@@ -32,9 +32,9 @@ export function renderProjectsWindow(data) {
         <div style="display: flex; align-items: center; gap: 8px;">
           <img src="assets/icons/document.svg" width="14" height="14" alt="doc">
           <strong style="font-size: 13px;">${p.name}</strong>
-          <span style="font-size: 11px; color: #555; margin-left: 4px;">[${techTags}]</span>
+          <span style="font-size: 11px; color: #5f6265; margin-left: 4px;">[${techTags}]</span>
         </div>
-        <span style="font-size: 11px; font-weight: bold; color: #000080;">Properties...</span>
+        <span style="font-size: 11px; font-weight: bold; color: #5c6063;">Properties...</span>
       </div>
     `;
   }).join('');

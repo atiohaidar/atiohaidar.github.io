@@ -7,14 +7,14 @@ export function renderContactWindow(data) {
 
   const contentHTML = `
     <div class="win-content-scroll" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px;">
-      <img src="public/PP-Tio.jpg" alt="${profile.name}" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #000080;">
+      <img src="public/PP-Tio.jpg" alt="${profile.name}" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #5c6063;">
       
       <div>
-        <h3 style="font-size: 17px; color: #000080;">${profile.name}</h3>
-        <p style="font-size: 13px; font-weight: bold; color: #000080; margin-top: 3px;">${profile.heroTagline || 'Driven By Curiosity'}</p>
+        <h3 style="font-size: 17px; color: #5c6063;">${profile.name}</h3>
+        <p style="font-size: 13px; font-weight: bold; color: #5c6063; margin-top: 3px;">${profile.heroTagline || 'Driven By Curiosity'}</p>
       </div>
 
-      <div style="background-color: #f8f9fa; border: 1px solid #c0c0c0; padding: 12px; font-size: 13px; color: #222; max-width: 400px; line-height: 1.45;">
+      <div style="background-color: #f3f3f2; border: 1px solid #e5e5e3; padding: 12px; font-size: 13px; color: #28292b; max-width: 400px; line-height: 1.45;">
         "${profile.contactPitch || 'Feel free to get in touch with me via LinkedIn or GitHub!'}"
       </div>
 

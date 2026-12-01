@@ -8,18 +8,18 @@ export function renderCVWindow() {
   const contentHTML = `
     <div style="display: flex; flex-direction: column; height: 100%; width: 100%; gap: 6px; box-sizing: border-box;">
       <!-- Toolbar Header -->
-      <div class="win-bevel-out" style="padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background-color: #c0c0c0; flex-shrink: 0;">
-        <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; color: #000080;">
+      <div class="win-bevel-out" style="padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background-color: #e5e5e3; flex-shrink: 0;">
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; color: #5c6063;">
           <img src="assets/icons/pdf.svg" width="16" height="16" alt="PDF Icon">
           <span>Tio_Haidar_Hanif_CV.pdf</span>
         </div>
         
         <div style="display: flex; align-items: center; gap: 8px;">
           <a href="${cvPath}" target="_blank" rel="noopener" class="win-btn" style="text-decoration: none; padding: 4px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
-            ↗️ Open Fullscreen
+            Open Fullscreen
           </a>
-          <a href="${cvPath}" download="Tio_Haidar_Hanif_CV.pdf" class="win-btn" style="text-decoration: none; padding: 4px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; color: #000080;">
-            📥 Download PDF
+          <a href="${cvPath}" download="Tio_Haidar_Hanif_CV.pdf" class="win-btn" style="text-decoration: none; padding: 4px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px; font-weight: bold; color: #5c6063;">
+            Download PDF
           </a>
         </div>
       </div>
@@ -33,8 +33,8 @@ export function renderCVWindow() {
         ></iframe>
         
         <!-- Mobile/Fallback Notice -->
-        <div style="background-color: #fff8e1; border-top: 1px solid #ffe082; padding: 6px 12px; font-size: 11px; color: #5d4037; text-align: center; flex-shrink: 0;">
-          💡 PDF preview not displaying? <a href="${cvPath}" target="_blank" style="color: #000080; font-weight: bold;">Click here to open CV in new tab</a> or download it directly.
+        <div style="background-color: #f3f3f2; border-top: 1px solid #d9dadb; padding: 6px 12px; font-size: 11px; color: #5d4037; text-align: center; flex-shrink: 0;">
+          💡 PDF preview not displaying? <a href="${cvPath}" target="_blank" style="color: #5c6063; font-weight: bold;">Click here to open CV in new tab</a> or download it directly.
         </div>
       </div>
     </div>
